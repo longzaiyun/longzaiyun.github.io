@@ -1,2 +1,2 @@
-# mazouri0007-crypto.github.io
+# zaiyun.github.io
 Danny Personal Website
