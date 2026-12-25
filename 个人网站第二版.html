@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d0b">
+<meta name="description" content="Danny Personal Website — 商业运营、项目实践与持续思考。">
+<title>Danny — Personal Space</title>
+<style>
+:root{--bg:#090c0a;--panel:#101612;--panel2:#141c16;--text:#edf2ed;--muted:#9aa69c;--line:#263329;--green:#b7f36b;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(9,12,10,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(183,243,107,.12)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.12em}.brand span{color:var(--green)}nav{display:flex;gap:26px;font-size:12px;letter-spacing:.13em;color:var(--muted)}nav a:hover,.text-link:hover{color:var(--green)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 11px;border-radius:8px}
+.hero{padding:100px 0 90px;display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:center;min-height:610px}
+.eyebrow,.kicker{font-size:11px;letter-spacing:.2em;color:var(--green);text-transform:uppercase}.hero h1{font-size:clamp(56px,8vw,104px);line-height:.98;letter-spacing:-.065em;margin:24px 0}.hero h1 em{font-style:normal;color:var(--green)}.lead{font-size:18px;color:#c5cec6;max-width:650px}.meta{margin-top:30px;color:var(--muted);font-size:12px;letter-spacing:.1em}
+.philosophy{border:1px solid var(--line);background:linear-gradient(145deg,#111912,#0b100c);padding:32px;border-radius:4px;position:relative}.philosophy:before{content:"";position:absolute;top:-1px;left:32px;width:55px;height:2px;background:var(--green)}.philosophy p{font-size:25px;line-height:1.55;margin:20px 0 0}.philosophy strong{color:var(--green);font-weight:600}
+section{padding:86px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:38px}.section-head h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.045em;line-height:1.1;margin:10px 0 0}.section-intro{max-width:470px;color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px}.about-copy{font-size:19px;color:#d4ddd5;max-width:620px}.principles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.principle,.project,.thought,.field{border:1px solid var(--line);background:var(--panel);padding:24px;transition:.2s}.principle:hover,.project:hover,.thought:hover,.field:hover{border-color:#63833f;transform:translateY(-2px)}.num{font-size:11px;color:var(--green);letter-spacing:.15em}.principle h3,.project h3,.thought h3,.field h3{font-size:19px;margin:12px 0 8px}.principle p,.project p,.thought p,.field p{font-size:13px;color:var(--muted);margin:0}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.project{min-height:220px;display:flex;flex-direction:column;justify-content:space-between}.project-top{display:flex;justify-content:space-between;align-items:center}.tag{font-size:10px;color:var(--green);border:1px solid #405735;padding:4px 8px;letter-spacing:.1em}.project h3{font-size:23px}.project .note{margin-top:18px;font-size:11px;color:#77847a}
+.thoughts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.thought{min-height:165px}.thought h3{font-size:18px}.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.field{padding:20px}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}.step{padding:22px;border-right:1px solid var(--line)}.step:last-child{border:0}.step b{color:var(--green);font-size:12px;letter-spacing:.15em}.step h3{font-size:16px;margin:12px 0 6px}.step p{font-size:12px;color:var(--muted);margin:0}
+.contact{background:linear-gradient(130deg,#111a12,#0b100c);padding:54px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:30px}.contact h2{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:12px 0}.contact p{color:var(--muted);margin:0}.cta{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--green);color:var(--green);padding:13px 18px;font-size:12px;letter-spacing:.1em;white-space:nowrap}.cta:hover{background:var(--green);color:#10160d}
+footer{padding:28px 0;color:#78847a;font-size:11px;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:35px;padding:75px 0}.about-grid{grid-template-columns:1fr;gap:30px}.fields{grid-template-columns:repeat(2,1fr)}.method{grid-template-columns:repeat(2,1fr)}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:62px}nav{display:none;position:absolute;top:62px;left:0;right:0;background:#0b100c;padding:18px 24px;border-bottom:1px solid var(--line);flex-direction:column;gap:16px}nav.open{display:flex}.menu{display:block}.hero{min-height:auto;padding:65px 0}.hero h1{font-size:58px}.lead{font-size:16px}.philosophy{padding:24px}.philosophy p{font-size:21px}section{padding:65px 0}.section-head{display:block}.section-intro{margin-top:18px}.principles,.projects,.thoughts{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.method{grid-template-columns:1fr 1fr}.step{padding:17px}.contact{padding:30px;display:block}.cta{margin-top:24px}footer{display:block}footer span{display:block;margin-top:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#top">DANNY<span>.</span></a><nav id="nav"><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#thinking">THINKING</a><a href="#method">METHOD</a><a href="#contact">CONTACT</a></nav><button class="menu" id="menu" aria-label="打开导航">MENU</button></div></header>
+<main id="top">
+<div class="wrap hero">
+<div><div class="eyebrow">PERSONAL SPACE / 2026—</div><h1>MAKE<br><em>IDEAS</em><br>REAL.</h1><p class="lead">以商业逻辑理解世界，以系统思考解决问题。关注文商旅、体验消费、品牌经营与新技术应用。</p><div class="meta">商业运营　/　项目实践　/　持续思考</div></div>
+<aside class="philosophy"><div class="kicker">A WORKING PHILOSOPHY</div><p>先研究底层逻辑，<br>再形成判断。<br><strong>让想法落到经营结果。</strong></p></aside>
+</div>
+<section id="about"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / ABOUT</div><h2>关于我</h2></div><p class="section-intro">不只讨论创意，也关注产品、场景、流量、转化与经营结果如何形成闭环。</p></div>
+<div class="about-grid"><p class="about-copy">一个持续在商业现场寻找答案的实践者。习惯从问题本质出发，拆解关键变量，再把策略转化为可执行的经营动作。关注商业模型是否成立、组织能否交付，以及结果能否被数据验证。</p>
+<div class="principles"><article class="principle"><div class="num">01 — THINK</div><h3>逻辑分析</h3><p>从问题本质出发，拆解关键变量，建立判断依据。</p></article><article class="principle"><div class="num">02 — BUILD</div><h3>系统经营</h3><p>把产品、运营、组织和财务放在同一套经营系统中思考。</p></article><article class="principle"><div class="num">03 — DELIVER</div><h3>落地执行</h3><p>重视可执行性、数据验证和持续复盘，而非停留在概念层面。</p></article><article class="principle"><div class="num">04 — REVIEW</div><h3>持续迭代</h3><p>允许判断被新证据修正，让经验沉淀为方法。</p></article></div></div></div></section>
+<section id="work"><div class="wrap"><div class="section-head"><div><div class="kicker">02 / SELECTED WORK</div><h2>项目与实践</h2></div><p class="section-intro">围绕体验消费与文商旅场景，探索新产品、新空间和可复制的经营模型。案例内容以可公开、可核实的信息为准。</p></div>
+<div class="projects">
+<article class="project"><div><div class="project-top"><span class="num">01 / IP EXPERIENCE</span><span class="tag">BRAND & RETAIL</span></div><h3>PUNK CODE · IP体验中心</h3><p>围绕正版IP潮玩与XR沉浸体验，探索“IP周边为主、XR体验引流”的空间模型，以及直营、加盟与总部服务体系。</p></div><div class="note">关注：品牌定位 / 产品结构 / 门店模型 / 加盟体系</div></article>
+<article class="project"><div><div class="project-top"><span class="num">02 / UNIT ECONOMICS</span><span class="tag">OPERATIONS</span></div><h3>单店模型与经营优化</h3><p>从投资结构、租金、人力、产品收入和总部收费机制出发，建立单店损益模型、盈亏平衡分析与回本敏感性分析。</p></div><div class="note">关注：P&L / 盈亏平衡 / 现金流 / 敏感性分析</div></article>
+<article class="project"><div><div class="project-top"><span class="num">03 / DESTINATION</span><span class="tag">CULTURE & TOURISM</span></div><h3>文商旅场景运营</h3><p>关注景区、商业综合体与城市目的地中的体验型消费，研究客流组织、场景转化、产品组合及合作模式。</p></div><div class="note">关注：场景设计 / 客流转化 / 产品组合 / 商业合作</div></article>
+<article class="project"><div><div class="project-top"><span class="num">04 / INVESTMENT</span><span class="tag">PROJECT STRATEGY</span></div><h3>项目投资与立项决策</h3><p>从选址逻辑、商务条件、投资测算、风险识别和战略价值等维度，形成面向经营决策的项目分析框架。</p></div><div class="note">关注：投资测算 / 风险识别 / 决策材料 / 项目落地</div></article>
+</div></div></section>
+<section id="thinking"><div class="wrap"><div class="section-head"><div><div class="kicker">03 / THINKING</div><h2>思考与研究</h2></div><p class="section-intro">持续记录值得研究的问题。观点会随着新信息和实践结果更新，不把阶段性判断包装成确定答案。</p></div>
+<div class="thoughts"><article class="thought"><div class="num">01 / BUSINESS</div><h3>商业的核心是经营闭环</h3><p>需求是否真实、产品是否成立、获客能否持续、成交链路是否顺畅、复购能否发生，最终都要回到现金流与利润。</p></article><article class="thought"><div class="num">02 / EXPERIENCE</div><h3>体验不等于商业价值</h3><p>新技术和沉浸场景需要转化为用户愿意付费、门店能够交付、模型可以复制的产品。</p></article><article class="thought"><div class="num">03 / DATA</div><h3>数据必须经得起交叉验证</h3><p>区分已知事实、测算假设和待补充信息；不以未经验证的数字支撑重大决策。</p></article><article class="thought"><div class="num">04 / ORGANIZATION</div><h3>组织能力决定规模上限</h3><p>标准化、人才培养、管理机制与运营效率，是从单店跑通走向规模化复制的基础。</p></article></div></div></section>
+<section id="method"><div class="wrap"><div class="section-head"><div><div class="kicker">04 / METHOD</div><h2>从判断到结果</h2></div><p class="section-intro">把复杂问题拆成可以验证、可以推进、可以复盘的工作过程。</p></div>
+<div class="method"><div class="step"><b>STEP 01</b><h3>理解问题</h3><p>厘清目标、边界、真实需求与关键约束。</p></div><div class="step"><b>STEP 02</b><h3>建立模型</h3><p>拆解变量、梳理逻辑，明确事实与假设。</p></div><div class="step"><b>STEP 03</b><h3>形成方案</h3><p>将判断转化为资源、动作、责任与时间表。</p></div><div class="step"><b>STEP 04</b><h3>验证迭代</h3><p>跟踪结果、交叉验证数据，复盘并修正。</p></div></div>
+<div style="margin-top:30px" class="fields"><article class="field"><div class="num">01 / EXPERIENCE</div><h3>体验经济</h3><p>XR、IP消费、沉浸场景与第三空间。</p></article><article class="field"><div class="num">02 / BUSINESS</div><h3>品牌经营</h3><p>品牌定位、单店模型、连锁与组织管理。</p></article><article class="field"><div class="num">03 / TECHNOLOGY</div><h3>AI与新技术</h3><p>大模型、智能工具、自动化工作流及商业应用。</p></article><article class="field"><div class="num">04 / MARKETS</div><h3>宏观与产业</h3><p>产业周期、科技趋势、资本市场与消费变化。</p></article></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div><div class="kicker">OPEN TO CONVERSATION</div><h2>好想法值得认真讨论，<br>好项目值得一起做成。</h2><p>项目交流、商业合作或观点讨论，欢迎建立联系。</p></div><a class="cta" href="mailto:YOUR_EMAIL@example.com">GET IN TOUCH ↗</a></div></div></section>
+</main>
+<footer class="wrap"><div>© 2026 DANNY · PERSONAL SPACE</div><span>THINK CLEARLY. BUILD THOUGHTFULLY.</span></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+</script>
+</body></html>
