@@ -164,13 +164,43 @@ nav a{color:#aebbc8}nav a:hover,.mobile-nav a:hover{color:var(--blue);text-shado
 @media(max-width:520px){.hero-model{right:-13vw;top:52%;width:82vw;height:64vh;opacity:.68}.hero-inner{margin-top:20px}.hero-slogan{font-size:clamp(27px,8.1vw,44px)}}
 @media(prefers-reduced-motion:reduce){.hero-model model-viewer{--progress-bar-color:transparent}}
 
+
+/* STAGE 5 — ROUND 2: composition, lighting and responsive framing */
+.hero:after{z-index:1}
+.hero-model{z-index:2;right:clamp(8px,2.2vw,34px);top:51%;width:min(53vw,660px);height:min(89svh,820px);opacity:1;isolation:isolate}
+.hero-model:before{content:"";position:absolute;inset:9% 8% 5%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 52% 48%,rgba(72,169,207,.15),rgba(67,111,158,.055) 38%,transparent 72%);filter:blur(24px)}
+.hero-model model-viewer{position:relative;z-index:0;filter:drop-shadow(0 24px 42px rgba(32,118,156,.22)) drop-shadow(0 4px 18px rgba(0,0,0,.34));--poster-color:transparent}
+.hero-inner{max-width:var(--max)}
+@media(max-width:1000px){
+ .hero-model{right:-2vw;width:55vw;height:84svh;opacity:.92}
+ .hero-slogan{font-size:clamp(34px,6.3vw,68px)}
+}
+@media(max-width:800px){
+ .hero-model{right:-8vw;top:52%;width:72vw;height:74svh;opacity:.72}
+ .hero:after{background:linear-gradient(90deg,rgba(7,9,13,.98) 0%,rgba(7,9,13,.88) 38%,rgba(7,9,13,.40) 78%,rgba(7,9,13,.22) 100%),linear-gradient(0deg,#07090d 0%,transparent 34%,transparent 80%,rgba(7,9,13,.25))}
+}
+@media(max-width:600px){
+ .hero{min-height:max(720px,100svh)}
+ .hero-model{right:-15vw;top:auto;bottom:1.5svh;transform:none;width:92vw;height:67svh;opacity:.60}
+ .hero-model:before{inset:12% 10% 4%;background:radial-gradient(ellipse at 55% 55%,rgba(72,169,207,.12),transparent 70%)}
+ .hero-inner{margin-top:-4svh;z-index:3}
+ .hero-foot{bottom:18px}
+}
+@media(max-width:380px){
+ .hero-model{right:-19vw;width:98vw;height:63svh;opacity:.54}
+ .hero-slogan{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-model model-viewer{filter:drop-shadow(0 12px 24px rgba(32,118,156,.14))}
+}
+
 </style>
 </head>
 <body><div class="noise"></div>
 <header class="topbar"><a class="brand" href="#home">DANNY<span>.</span></a><nav aria-label="主导航"><a href="#about">ABOUT ME</a><a href="#projects">PROJECTS</a><a href="#insights">INSIGHTS</a><a href="#explore">EXPLORE</a><a href="#lifestyle">LIFESTYLE</a></nav><button class="menu" id="menuBtn" aria-label="打开导航">MENU</button></header>
 <div class="mobile-nav" id="mobileNav"><a href="#about">ABOUT ME / 关于我的</a><a href="#projects">PROJECTS / 项目经历</a><a href="#insights">INSIGHTS / 行业思考</a><a href="#explore">EXPLORE / 前沿探索</a><a href="#lifestyle">LIFESTYLE / 兴趣爱好</a><a href="#contact">CONTACT / 联系</a></div>
 <main>
-<section class="hero" id="home"><canvas id="network" aria-hidden="true"></canvas><div class="hero-model" aria-label="DANNY 3D digital portrait"><model-viewer src="./model.glb" alt="DANNY 的 3D 数字人物形象" loading="eager" camera-controls auto-rotate rotation-per-second="7deg" interaction-prompt="none" disable-pan shadow-intensity="0.85" exposure="1.05" environment-image="neutral" camera-orbit="0deg 75deg 3.2m"><span slot="poster">3D 人物正在加载…</span></model-viewer></div><div class="hero-inner"><div class="eyebrow">BUSINESS OPERATOR &amp; STRATEGIC THINKER</div><h1 class="hero-slogan"><span>MAKE</span> <em>IDEAS</em> <span>REAL.</span></h1><p class="cn">以商业逻辑理解世界，以系统思考解决问题。</p><div class="identity">STRATEGY · OPERATIONS · VALUE CREATION</div></div><div class="hero-foot"><span>DANNY. / PERSONAL SPACE</span><span class="scroll-mark">SCROLL TO EXPLORE</span><span class="right">01 — 05</span></div></section>
+<section class="hero" id="home"><canvas id="network" aria-hidden="true"></canvas><div class="hero-model" aria-label="DANNY 3D digital portrait"><model-viewer src="./model.glb" alt="DANNY 的 3D 数字人物形象" loading="eager" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="3deg" interaction-prompt="none" disable-pan shadow-intensity="1" shadow-softness="0.9" exposure="1.08" environment-image="neutral" camera-target="0m 0.88m 0m" camera-orbit="0deg 78deg 3m" field-of-view="34deg"><span slot="poster">3D 人物正在加载…</span></model-viewer></div><div class="hero-inner"><div class="eyebrow">BUSINESS OPERATOR &amp; STRATEGIC THINKER</div><h1 class="hero-slogan"><span>MAKE</span> <em>IDEAS</em> <span>REAL.</span></h1><p class="cn">以商业逻辑理解世界，以系统思考解决问题。</p><div class="identity">STRATEGY · OPERATIONS · VALUE CREATION</div></div><div class="hero-foot"><span>DANNY. / PERSONAL SPACE</span><span class="scroll-mark">SCROLL TO EXPLORE</span><span class="right">01 — 05</span></div></section>
 <section class="section" id="about"><div class="wrap"><div class="section-head reveal"><div><div class="index">01 / ABOUT ME</div><h2>关于我的 <small>WHO I AM</small></h2></div><p class="lead">关注商业如何运转，也关注想法如何成为现实。从业务理解出发，以系统方法拆解问题，在真实经营场景中寻找可执行的解法。</p></div><div class="about-grid reveal"><div class="statement">不止于提出想法。<br><span>更在意如何判断、组织、执行，</span><br>并让结果真正发生。</div><div class="about-copy">我的关注点横跨商业经营、品牌与体验消费、门店运营、文商旅场景，以及项目投资与决策。<br><br>我习惯从目标和约束条件出发，拆解业务结构，识别关键变量，再把策略转化为团队能够理解、执行和复盘的工作系统。<br><br>这里记录项目实践、行业观察与持续探索。它不是一份静态履历，而是一份不断更新的思考档案。</div></div><div class="principles reveal"><div class="principle"><b>WHO I AM / 个人定位</b><p>商业经营与项目操盘者，关注从想法到经营结果的完整过程。</p></div><div class="principle"><b>MY EXPERIENCE / 经历脉络</b><p>品牌与体验消费、门店经营、文商旅项目、投资分析与经营决策。</p></div><div class="principle"><b>HOW I THINK / 思考方式</b><p>先理解问题，再建立关联；用数据验证判断，用系统组织行动。</p></div><div class="principle"><b>HOW I WORK / 工作方式</b><p>THINK → BUILD → DELIVER → REVIEW，让策略进入执行与复盘。</p></div></div></div></section>
 <section class="section" id="projects"><div class="wrap"><div class="section-head reveal"><div><div class="index">02 / PROJECTS</div><h2>项目经历 <small>SELECTED WORK</small></h2></div><p class="lead">项目是判断与执行相遇的地方。这里关注项目背景、关键挑战、经营模型、执行路径与复盘沉淀；具体成果以可核实的数据和实际职责为准。</p></div><div class="project-list reveal"><a class="project" href="#contact"><span class="num">P / 01</span><div><h3>品牌与体验消费</h3><div class="desc">围绕 PUNK CODE 等体验消费场景，探索品牌定位、产品体验与商业化运营。</div></div><div class="tags">BRAND · XR · EXPERIENCE</div><span class="arrow">↗</span></a><a class="project" href="#contact"><span class="num">P / 02</span><div><h3>门店经营与模型优化</h3><div class="desc">单店模型、收入结构、成本控制、转化效率与经营指标管理。</div></div><div class="tags">STORE · UNIT ECONOMICS</div><span class="arrow">↗</span></a><a class="project" href="#contact"><span class="num">P / 03</span><div><h3>文商旅场景运营</h3><div class="desc">从空间场景、客群需求与体验内容出发，思考商业空间的运营逻辑。</div></div><div class="tags">CULTURE · TOURISM · SPACE</div><span class="arrow">↗</span></a><a class="project" href="#contact"><span class="num">P / 04</span><div><h3>投资分析与项目决策</h3><div class="desc">投资成本、现金流、盈亏平衡、敏感性分析与项目可行性判断。</div></div><div class="tags">INVESTMENT · FINANCIAL MODEL</div><span class="arrow">↗</span></a></div></div></section>
 <section class="section" id="insights"><div class="wrap"><div class="section-head reveal"><div><div class="index">03 / INSIGHTS</div><h2>行业思考 <small>FIELD NOTES</small></h2></div><p class="lead">不追逐观点的热闹，更关注商业现象背后的经营逻辑。围绕需求、产品、收入、成本、效率与增长，持续形成自己的分析框架。</p></div><div class="insight-grid reveal"><article class="insight"><div class="meta">RETAIL &amp; CONSUMER / 01</div><div><h3>消费不是流量的终点，复购才是经营的开始。</h3><p>从获客、体验、转化到复购，重新理解消费业务的长期价值。</p></div></article><article class="insight"><div class="meta">EXPERIENCE ECONOMY / 02</div><div><h3>体验型项目，如何从“有人来”走向“能盈利”？</h3><p>拆解客流、体验容量、客单价、坪效与运营效率之间的关系。</p></div></article><article class="insight"><div class="meta">STORE OPERATIONS / 03</div><div><h3>门店管理的核心，不是盯人，而是建立机制。</h3><p>从岗位职责、授权边界、指标口径到组织复制，构建稳定的经营系统。</p></div></article><article class="insight"><div class="meta">BUSINESS MODEL / 04</div><div><h3>看懂一个商业模式，先看清它的成本结构。</h3><p>从收入质量、固定成本、边际贡献与现金流判断增长是否健康。</p></div></article></div></div></section>
