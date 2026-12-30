@@ -1,0 +1,77 @@
+/* Istra / Danny, board version 062205acbcb1ea50b494215c */
+:root { --accent:#78e7ff; --ink:#f4f8ff; --panel:#0d182e; --rule:#30496c; }
+:is(a,button,input,[tabindex="0"]):focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+:where(button,a,[role=button]) { touch-action:manipulation; -webkit-tap-highlight-color:#78e7ff26; }
+:is(.btn,.card,.project-card,.article-card,.video-card,.photo-item,.icon-link) { transition-duration:200ms;transition-timing-function:ease-out; }
+:is(.card,.project-card,.article-card,.video-card,.photo-item) { border-radius:18px; }
+@media (hover:hover) and (pointer:fine) {
+  :is(.card,.project-card,.article-card,.video-card,.photo-item):hover { translate:0 -2px; border-color:var(--rule); }
+}
+:is(a,button,[role=button]):active { filter:brightness(.92); }
+.modal-card { border-radius:22px; }
+a.btn.primary:not(.js-copy-email) { color:#05112a; background:linear-gradient(112deg,#91acff,#60e5ff); }
+.avatar-orbit { --dock:64px; isolation:isolate; }
+.avatar-orbit #avatar-stage,.avatar-orbit #istra-poster { position:absolute;inset:0 0 var(--dock);height:calc(100% - var(--dock));width:100%;pointer-events:none; }
+#istra-poster { display:block;object-fit:contain;object-position:50% 30%;mask-image:linear-gradient(#000 77%,transparent);opacity:1;transition:opacity .4s ease;z-index:1; }
+.avatar-orbit #avatar-stage {z-index:2}
+.avatar-orbit:has([data-state="ready"]) #istra-poster {opacity:0;}
+#ask-istra[hidden],#istra-guide [hidden] {display:none!important}
+#ask-istra {cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:48px;min-width:164px;padding:0 18px;position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:4;color:#f4fcff;line-height:1.25;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:.025em;background:linear-gradient(125deg,#1a2b56,#0b2037) padding-box,linear-gradient(120deg,#889dff,#6de2fa) border-box;border:1px solid transparent;border-radius:99px;box-shadow:0 4px 20px #101c5538,inset 0 1px 5px #84ceff21;transition:filter .2s,box-shadow .2s;}
+#ask-istra::before {content:"";height:7px;width:7px;border-radius:50%;background:#79edff;box-shadow:0 0 11px #45deff}
+#ask-istra::after {content:"↗";font-size:16px;color:#a8eeff}
+#ask-istra:hover { box-shadow:0 0 21px #5fb7ff38 inset;filter:brightness(1.16); }
+#ask-istra:focus-visible {outline-offset:2px}
+#istra-guide {position:fixed;box-sizing:border-box;padding:0;inset:auto;margin:0;left:50%;top:calc(var(--guide-top,0px) + var(--guide-height,100dvh) / 2);transform:translate(-50%,-50%);width:min(520px,100vw - 32px);height:min(488px,var(--guide-height,100dvh) - 32px);max-height:none;max-width:none;border:1px solid #365074;border-radius:22px;color:var(--ink);background:linear-gradient(135deg,#132447 0%,#0d182e 40%,#0b1428 100%);box-shadow:0 24px 90px #0009;overflow:hidden;color-scheme:dark; }
+#istra-guide[open] {display:flex;flex-direction:column;animation:ig-in .18s ease-out}
+#istra-guide::backdrop {background:#020519bd;backdrop-filter:blur(10px)}
+@keyframes ig-in {from {transform:translate(-50%,calc(-50% + 8px));opacity:0}}
+#istra-guide :is(input,button) {border:0;margin:0;font-family:inherit;color:inherit;background:none}
+#istra-guide button {cursor:pointer;min-height:40px;line-height:1.35}
+#istra-guide button:hover:not(:disabled) {color:var(--accent);background-color:#98cfff12}
+#istra-guide button:focus-visible {outline-offset:1px}
+#istra-guide .ig-head {display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #314568;flex:none;position:static;background:none}
+.ig-portrait {width:48px;height:48px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(#334779,#1c314a);border:1px solid #719ac9;}
+.ig-portrait img {max-width:none;width:98px;margin:-8px 0 0 -26px}
+.ig-heading {flex:1;min-width:0}
+.ig-heading h2 {font-size:18px;line-height:1.3;letter-spacing:-.02em;margin:0}
+.ig-heading p {font-size:12px;color:#bacde7;line-height:1.4;margin:3px 0 0}
+#istra-guide .ig-close {width:44px;height:44px;margin-right:-8px;font-size:25px;border-radius:12px;flex:none}
+#istra-guide .ig-reset {font-size:13px;color:#bad8ff;flex:none;padding:4px;border-radius:7px}
+.ig-scroll {position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 24px 14px;scrollbar-width:thin;scrollbar-color:#3d5879 transparent;overflow-wrap:anywhere}
+.ig-scroll:focus-visible {outline-offset:-4px;outline-width:1px}
+.ig-history p {font-size:15px;line-height:1.7;margin:0}
+.ig-history .ig-greeting {max-width:24em;margin-bottom:17px}
+.ig-history .ig-greeting:not(:only-child) {display:none}
+.ig-history:not(:has(.ig-pair)) {padding-top:9px}
+.ig-history .ig-user {margin:12px 0 12px auto;border-radius:15px 15px 3px 15px;width:fit-content;max-width:90%;padding:8px 14px;background:#244381}
+.ig-response {padding:12px 14px 4px;background:#172741;border-radius:4px 16px 16px 16px}
+.ig-options {display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;}
+#istra-guide .ig-question {border:1px solid #395d84;border-radius:20px;padding:7px 13px;font-size:14px;max-width:100%;color:#d4eaff;}
+.ig-links {display:flex;align-items:center;justify-content:space-between}
+#istra-guide :is(.ig-jump,.ig-speak) {font-size:13px;color:#78e7ff;padding:4px 0;border-radius:6px}
+.ig-form {display:flex;flex:none;gap:4px;margin:12px 22px 21px;padding:5px;background:#080f21;border-radius:15px;border:1px solid #385075}
+.ig-form:focus-within {border-color:var(--accent)}
+#istra-guide .ig-form input {min-width:0;flex:1;font-size:16px;padding:0 10px;outline:none}
+.ig-form input::placeholder {font-size:14px;color:#94aace}
+#istra-guide .ig-form button {border-radius:10px;min-height:44px;width:78px;background:linear-gradient(112deg,#91acff,#60e5ff);color:#07152a;font-weight:700;font-size:14px}
+#istra-guide .ig-form button:disabled {background:#273653;color:#b1c3d9;cursor:default}
+@media(max-width:720px) {
+  .avatar-orbit {--dock:56px}
+  #ask-istra {min-height:44px;min-width:148px;font-size:14px;}
+  #istra-guide {height:min(465px,var(--guide-height,100dvh) - 24px)}
+  #istra-guide .ig-head {padding:13px 14px;gap:8px}
+  .ig-form {margin:8px 13px 14px;}
+  .ig-scroll {padding:18px 15px 12px}
+  #istra-guide .ig-form button {width:62px}
+  .ig-heading p {font-size:11px}
+}
+@media(max-width:365px),(max-height:430px){
+  .ig-portrait {display:none}
+  #istra-guide .ig-head {padding:5px 12px}
+  #istra-guide .ig-scroll {padding:10px 12px}
+  .ig-form {margin:4px 10px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  :is(.card,.project-card,.article-card,.video-card,.photo-item):hover { translate:none; }
+}
