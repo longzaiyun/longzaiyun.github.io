@@ -12,7 +12,12 @@
 <meta name="theme-color" content="#050816" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%238fa8ff' font-family='Arial'%3ED%3C/text%3E%3C/svg%3E" />
 <script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js"}}</script>
-<script type="module" src="./avatar.js"></script>
+<script type="module">
+  import('./avatar.js?v=1.1').catch(function () {
+    const stage = document.getElementById('avatar-stage');
+    if (stage) stage.dataset.state = 'unavailable';
+  });
+</script>
 <style>
   :root { --home-inset: 6.6667vw; --nav-height: clamp(72px, 10.667vh, 96px); }
   * { box-sizing: border-box; }
@@ -1155,7 +1160,8 @@
 </style>
 <noscript>
   <style>
-    #nav-toggle, #back-top, .read-more, #ask-istra, #avatar-stage { display: none !important; }
+    #nav-toggle, #back-top, .read-more, .avatar-dock, #avatar-stage { display: none !important; }
+    #istra-poster { opacity: 1 !important; }
     .project-card, .insight-card { cursor: default; }
     .card details { display: block; }
     @media (max-width: 720px) {
@@ -1164,7 +1170,7 @@
     }
   </style>
 </noscript>
-<link rel="stylesheet" href="./finish.css">
+<link rel="stylesheet" href="./finish.css?v=1.1">
 <script type="module" src="./guide.js"></script>
 </head>
 <body>
@@ -1213,8 +1219,37 @@
         </div>
         <div class="avatar-orbit">
           <img id="istra-poster" src="./images/istra.webp" alt="" fetchpriority="high">
-          <div id="avatar-stage" role="img" aria-label="Istra 数字分身"></div>
-          <button id="ask-istra" type="button" aria-haspopup="dialog" hidden>问问 Istra</button>
+          <div id="avatar-stage" role="group" tabindex="0" data-state="loading"
+               aria-label="Istra 数字分身" aria-describedby="avatar-help avatar-status"
+               title="左右拖动旋转，轻点人物表演" aria-keyshortcuts="ArrowLeft ArrowRight Home Enter Space"></div>
+          <span id="avatar-help">左右拖动或按方向键旋转，Home 回正。轻点人物或按回车表演，空格暂停或继续。</span>
+          <div class="avatar-dock">
+            <div id="avatar-status" role="status" aria-atomic="true">
+              <span class="avatar-loading">正在加载…</span>
+              <span class="avatar-optin">轻点加载 3D</span>
+              <span class="avatar-fallback">静态预览</span>
+              <span class="avatar-lost">正在恢复…</span>
+              <span class="avatar-entering">正在入场</span>
+              <span class="avatar-drag">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/></svg>
+                左右拖动旋转
+              </span>
+              <span class="avatar-keys">← → 旋转<br>Home 复位</span>
+            </div>
+            <button id="ask-istra" type="button" aria-haspopup="dialog" hidden>问问 Istra</button>
+            <div class="avatar-controls" role="group" aria-label="Istra 动画控制">
+              <button id="avatar-replay" type="button" disabled aria-label="重播入场" title="重播入场" aria-controls="avatar-stage">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .7 6"/></svg>
+                <span>重播入场</span>
+              </button>
+              <button id="avatar-pause" type="button" disabled aria-label="暂停动画" aria-pressed="false" aria-controls="avatar-stage">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="avatar-pause-icon" d="M8 5v14M16 5v14"/>
+                  <path class="avatar-play-icon" d="M6 4v16l13-8Z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <a class="scroll-cue" href="#about" aria-label="向下探索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>向下探索</a>
